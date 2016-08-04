@@ -10,4 +10,4 @@ logstash-forwarder
 jmxtrans
 It is designed for:
 
-Design choices - See Deliverable 
+Design choices - See Deliverable [D4.1](http://wp.doc.ic.ac.uk/dice-h2020/wp-content/uploads/sites/75/2016/02/D4.1_Monitoring-and-data-warehousing-tools-Initial-version.pdf)
