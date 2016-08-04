@@ -56,9 +56,3 @@ The second file is a script that installs DMon and the ELK stack. This script re
 # Chef
 
 TODO This feature is still under investigation (not scheduled for M18)
-
-
-The work is a part of the [DICE](http://www.dice-h2020.eu/)
-project results. 
-
-![European Union](https://github.com/dice-project/DICE-Deployment-Service/raw/master/doc/images/EUFlag.png)
