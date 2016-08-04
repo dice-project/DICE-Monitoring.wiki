@@ -1,8 +1,8 @@
-* v0.1.1 - First alpha release
-* v0.1.2 - Minor alpha release
+## v0.1.1 - First alpha release
+## v0.1.2 - Minor alpha release
 	* added support for Spark monitoring
 	* modified logstash conf generation to include graphite input 
-* v0.1.3 - Minor alpha release
+## v0.1.3 - Minor alpha release
 	* added jmxtrans install to pysshCore
 	* added the capability to define node roles
 	* added the capability to start/stop all auxiliary components
@@ -15,12 +15,12 @@
 	* created dmon-stop script
 	* enhanced queryConstructor function to enable elasticsearch date math
 	* updated all Vagrant files
-* v0.1.4 - Minor alpha release
+## v0.1.4 - Minor alpha release
 	* added log export resource
 	* added parallel processing of some requests (marked with _../v2/.._)
 	* added new dmon-agent for controlling auxiliary monitoring components
 	* added dmon-wui template to repository
-* v0.2.0 - Major alpha release
+## v0.2.0 - Major alpha release
 	* updated minimum requirements
 		* Elasticsearch 2.*
 		* Logstash 2.*
