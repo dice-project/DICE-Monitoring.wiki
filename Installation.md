@@ -29,7 +29,7 @@ For local deployment of D-Mon one needs to issue the following command:
 ```
 By using '_-l_' flag it signals to the service that this is a local deployment of both ElasticSearch and Logstash server. The service will start logging into stdout.
 
-Note: Do not execute this command as root! It will corrupt the previously set permissions and the service will be inoperable.
+**Note**: Do not execute this command as root! It will corrupt the previously set permissions and the service will be inoperable.
 
 In case one is not interested in creating a local deployment of the service, issue the following command:
 
@@ -40,7 +40,7 @@ By doing so it will only start the service and does not load the local deploymen
 
 Note: By default all the IP's are set to **0.0.0.0.** This can be change using the '_-e_' flag when issuing the command.
 
-Observation: Kibana 4 service is started during the bootstrapping process. After this step one can check the service status by running:
+**Observation**: Kibana 4 service is started during the bootstrapping process. After this step one can check the service status by running:
 
 ```bash
 sudo service kibana4 status
