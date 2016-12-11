@@ -2,7 +2,7 @@
 * [Prerequisites](https://github.com/dice-project/DICE-Monitoring/wiki/Prerequisets)
 * [Installation](https://github.com/dice-project/DICE-Monitoring/wiki/Installation)
 * [Getting Started](https://github.com/dice-project/DICE-Monitoring/wiki/Getting-Started)
-* [Query Examples](https://github.com/dice-project/DICE-Monitoring/wiki/Getting-Started#query-examples)
+* [Query Examples](https://github.com/dice-project/DICE-Monitoring/wiki/Query-Examples)
 * [DICE IDE Tutorial](https://github.com/dice-project/DICE-Monitoring/wiki/DICE-IDE-Tutorial)
 * [Links and References](https://github.com/dice-project/DICE-Monitoring/wiki/Links-and-References)
 * [Changelog](https://github.com/dice-project/DICE-Monitoring/wiki/Changelog)
