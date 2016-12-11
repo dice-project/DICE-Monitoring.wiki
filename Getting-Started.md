@@ -1065,7 +1065,5 @@ From version __0.2.0__ it is possible to specify custom index to be used in the 
 
 ```
 
-##Query Examples
-
-This section contains query examples for different Big Data technologies.
+For query example for different technologies, please see [Query Examples page](https://github.com/dice-project/DICE-Monitoring/wiki/Query-Examples).
 
