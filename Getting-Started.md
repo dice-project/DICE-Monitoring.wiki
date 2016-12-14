@@ -1078,5 +1078,26 @@ From version __0.2.0__ it is possible to specify custom index to be used in the 
 
 ```
 
+***
+
+`POST` `/v2/observer/query/{csv/json}`
+
+This resource has predefined queries for all supported technologies. The query payload is of the form:
+```json
+{
+  "DMON": {
+    "aggregation": "system",
+    "fname": "output",
+    "index": "logstash-*",
+    "interval": "10s",
+    "size": 0,
+    "tstart": "now-1d",
+    "tstop": "now"
+  }
+}
+```
+
+The term __aggregation__ can have the following values: system, yarn, spark, storm. It is based on dataframes and has a much better performance for large data queries. This should be used instead of _/v1_ query resource for large queries.
+
 For query example for different technologies, please see [Query Examples page](https://github.com/dice-project/DICE-Monitoring/wiki/Query-Examples).
 
