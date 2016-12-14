@@ -322,7 +322,7 @@ This resource deletes auxiliary tools from a given node and also removes all set
 ***
 `GET` `/v1/overlord/core/es`
 
-Return a list of current hosts comprising the ES cluster core components. The first registered host is set as the default master node. All subsequent nodes are set as workers.
+Return a list of current hosts comprising the ES cluster core components. The first registered host is set as the default master node. All subsequent nodes are set as workers. If status is _detached_ then core es instance is running as a daemon.
 
 ```json
 {
@@ -355,13 +355,19 @@ Return a list of current hosts comprising the ES cluster core components. The fi
 
 ```
 
-**NOTE:** 
+
 
 `POST` `/v1/overlord/core/es` 
 
 Generates and applies the new configuration options for the ES Core components. During this request the new configuration will be generated.
 
-**NOTE**: If the configuration is unchanged ES Core will not be restarted!
+**NOTE:** This version of the resource is deprecated use */v2* version.
+
+`POST` `/v2/overlord/core/es`
+
+Generates and applies the new configuration options for the ES Core components. During this request the new configuration will be generated. Uses init script for startup increasing performance and reliability. Can be detached from dmon-controller instance.
+
+**NOTE:** If the configuration is unchanged ES Core will not be restarted!
 It is possible to deploy the monitoring platform on different hosts than elasticsearch only in case that the FQDN or IP is provided.
 
 
@@ -451,7 +457,7 @@ Returns the current status (Running, Stopped, Unknown) and PID of the es instanc
  
 `GET` `/v1/overlord/core/ls`
 
-Returns the current status of all logstash server instances registered with D-Mon.
+Returns the current status of all logstash server instances registered with D-Mon. If status is _detached_ then core ls instance is running as a daemon.
 
 Response:
 
@@ -483,8 +489,15 @@ Response:
 
 Starts the logstash server based on the configuration information. During this step the configuration file is first generated.
 
-**FUTURE Work**: Better support for distributed deployment of logstash core service instances.
 
+**NOTE:** This resource is deprecated use */v2* instead
+
+***
+`POST` `/v2/overlord/core/ls`
+
+Starts the logstash server based on the configuration information. During this step the configuration file is first generated. Uses init script for startup. Enabled watch dog support in order to increase performance and reliability.
+
+**FUTURE Work**: Better support for distributed deployment of logstash core service instances.
 ***
 
 `DELETE` `/v1/overlord/core/ls/<hostFQDN>`
