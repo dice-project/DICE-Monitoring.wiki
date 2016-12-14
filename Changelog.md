@@ -24,6 +24,7 @@
 * added additional settings for core services (heapsize, replication etc)
 * added automatic detection for Yarn history server
 * added support for gevent and tornado deployment (WSGI)
+* removed DMON-WUI to separate repository
 
 ## v0.2.0 - Major alpha release
 * updated minimum requirements
