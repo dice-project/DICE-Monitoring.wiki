@@ -764,7 +764,7 @@ Returns information for all kibana instances.
 		"HostFQDN":"<FQDN>",
 		"IP":"<host_ip>",
 		"OS":"<os_type>",
-		"KBPort":"<kibana_port>"
+		"KBPort":"<kibana_port>",
 		"PID":"<kibana_pid>",
 		"KBStatus":"<Running|Stopped|Unknown>"
 	}
