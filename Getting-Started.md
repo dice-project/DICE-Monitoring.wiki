@@ -106,7 +106,48 @@ Returns information regarding the currently registered Storm cluster. It will al
 
 `POST` `/v1/overlord/detect/storm`
 
-Tries do detect if the current registered nodes have a valid storm deployment. It will first test if there are any nodes that have a Storm endpoint and port set. If this step fails it starts to scan all registered nodes. In case it finds the endpoint, the first topology is set in order to be monitored. Then, it sets all configurations necessary for monitoring storm automatically.
+Tries to detect if the current registered nodes have a valid storm deployment. It will first test if there are any nodes that have a Storm endpoint and port set. If this step fails it starts to scan all registered nodes. In case it finds the endpoint, the first topology is set in order to be monitored. Then, it sets all configurations necessary for monitoring storm automatically.
+
+`GET` `/v1/overlord/storm/logs`
+
+Returns the currently available storm logs
+
+```json
+{
+  "StormLogs": [
+    "workerlogs_2016-12-07-15:05:10.tar",
+    "workerlogs_2016-12-07-15:25:12.tar",
+    "workerlogs_2016-12-07-16:00:09.tar",
+    "workerlogs_2016-12-07-16:04:00.tar",
+    "workerlogs_2016-12-07-16:08:01.tar",
+    "workerlogs_2016-12-07-16:50:04.tar",
+    "workerlogs_2016-12-08-16:22:18.tar",
+    "workerlogs_2016-12-08-16:28:51.tar",
+    "workerlogs_2016-12-08-17:29:27.tar",
+    "workerlogs_2016-12-08-17:30:48.tar",
+    "workerlogs_2016-12-08-17:32:53.tar",
+    "workerlogs_2016-12-08-17:35:11.tar"
+  ]
+}
+```
+
+There are only worker logs. Each logs file listed in the response can be considered as a container which contains all worker logs from all monitored Storm logs.
+
+
+`POST` `/v1/overlord/storm/logs`
+
+Starts a background process which will getch worker logs from all registered Storm nodes. This can be a long running process as each worker produces about 100MB per log and there can be more than one worker instance per node.
+
+`GET` `/v1/overlord/storm/logs/active`
+
+Checks if there are any running log fetch processes.
+
+`GET` `/v1/overlord/storm/logs/{workerlogs}`
+
+Returns the worker log files specified by _workerlogs_.
+
+
+***
 
 `GET` `/v1/overlord/detect/yarn`
 
