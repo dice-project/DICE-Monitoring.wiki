@@ -1,7 +1,7 @@
 ##REST API Structure
-**NOTE:** This is a preliminary structure of the REST API. It may be subject to changes!
+**NOTE:** The structure of the REST API may be subject to changes! Please consult the CHANGELOG for relevant information.
 
-There are two main components from this API: 
+There are two main components in this API: 
 
 * First we have the management and deployment/provisioning component called **Overlord** (Monitoring Management API).
  * It is responsible for deployment and management of the Monitoring Core components: ElasticSearch, Logstash Server and Kibana.
@@ -10,7 +10,7 @@ There are two main components from this API:
  * It is responsible for returning the monitoring metrics in various formats (CSV, JSON, simple output).  
 
 
-**NOTE**: Future versions will include authentication for the _Overlord_ resources. 
+**NOTE**: Future versions will include authentication for the _Overlord_ resources. However, in the DICE context this is not a requirement.
 
 ### Overlord (Monitoring Management API)
 
@@ -24,9 +24,9 @@ The Overlord is composed from two major components:
 
 `GET` `/v1/log`
 
-Return the log of dmon. It contains information about the last requests and the IPs from which they originated as well as the status information from variouse sub components.
+Return the log of dmon. It contains information about the last requests and the IPs from which they originated as well as the status information from various sub components.
 
-The D-Mon internal logging system lists 3 types of messages. __INFO__ messages represent debug level information, __WARNING__ is for handeled exceptions and finaly __ERROR__ for caught errors.
+The D-Mon internal logging system lists 3 types of messages. __INFO__ messages represent debug level information, __WARNING__ is for handled exceptions and finally __ERROR__ for caught errors.
 
 `GET` `/v1/overlord`
 
@@ -46,11 +46,10 @@ Returns the currently supported frameworks.
 
 Returns the metrics configuration file for big data technologies. The response will have the file mime-type encoded. For HDFS,Yarn and Spark it is set to __'text/x-java-properties'__ while for Storm it is __'text/yaml'__.
 
+
 `PUT` `/v1/overlord/application/{appID}`
 
-Registers an application with D-MON and creates a unique tag for the monitored data. The tag is defined by _appID_.
-
-**NOTE**: This feature is scheduled for development in future versions!
+Registers an application with D-MON and creates a unique tag for the monitored data. The tag is defined by _appID_. Each _appID_ 
 
 
 `POST` `/v1/overlord/core`
@@ -950,14 +949,30 @@ Stops _auxComp_ on node _nodeFQDN_ using parallel calls to the dmon-agent.
 -
 ### Observer
 
+`GET` `/v1/overlord/application`
 
-`GET` `/v1/observer/applications`
+This returns all of the application versions currently registered with D-Mon.
 
-Returns a list of all YARN applications/jobs on the current monitored big data cluster.
+```json
+{
+  "appID-1": {
+    "start": "2016-11-23 11:37:02.800271",
+    "status": "STOPPED",
+    "stop": "2016-12-14 09:29:05.523252",
+    "ver": "3"
+  },
+  "appID-2": {
+    "start": "2016-12-14 09:29:05.523252",
+    "status": "ACTIVE",
+    "stop": null,
+    "ver": "1"
+  }
+}
+```
 
-**NOTE**: Scheduled for future release. After M18.
+**NOTE:** Each application ID can have several versions.
 
-***
+
 
 `GET` `/v1/observer/applications/{appID}`
 
