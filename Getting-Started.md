@@ -49,14 +49,14 @@ Returns the metrics configuration file for big data technologies. The response w
 
 `PUT` `/v1/overlord/application/{appID}`
 
-Registers an application with D-MON and creates a unique tag for the monitored data. The tag is defined by _appID_. Each _appID_ 
+Registers an application with D-Mon and creates a unique tag for the monitored data. The tag is defined by _appID_. Each _appID_ will be added as a tag to all performance metrics for the data intensive application it identifies.
 
 
 `POST` `/v1/overlord/core`
 
 Deploys all monitoring core components provided that they have values for the preset hosts. If not it deploys all components locally with default settings.
 
-**NOTE**: Currently the '-l' flag of the start script _dmon-start.sh_ does the same as the later option. Schedueled for M18.
+**NOTE**: Currently the '-l' flag of the start script _dmon-start.sh_ does the same as the later option.
 
 
 `GET` `/v1/overlord/core/database`
@@ -65,7 +65,7 @@ Return the current internal state of D-MON in the form of an sqlite2 database. T
 
 `PUT` `/v1/overlord/core/database`
 
-Can submit a new version of the internal database to dmon by replacing the current states with new ones. The old states are backed up before applying the changes. The database should be formatted as a sqlite3 database file and sent unsing the _application/x-sqlite3_ mimetype.
+Can submit a new version of the internal database to D-MON by replacing the current states with new ones. The old states are backed up before applying the changes. The database should be formatted as a sqlite3 database file and sent unsing the _application/x-sqlite3_ mimetype.
 
 
 `GET` `/v1/overlord/core/status`
@@ -100,15 +100,83 @@ Returns the current status of the Monitoring platform.
 **NOTE**: Only works for local deployments. It returns the current state of local ElasticSearch, Logstash server and Kibana status information.
 ***
 
+`GET` `/v1/overlord/detect/storm`
+
+Returns information regarding the currently registered Storm cluster. It will also list all available topologies.
+
 `POST` `/v1/overlord/detect/storm`
 
-Tries do detect if the current registered nodes have a valid storm deployment. It will first test if there are any nodes that have a Storm endpoint and port set. If this step fails it starts to scan all registered nodes. In case it finds the endpoint, the first topology is set in order to be monitored. Then, it sets all configurations necesary for monitoring storm automatically.
+Tries do detect if the current registered nodes have a valid storm deployment. It will first test if there are any nodes that have a Storm endpoint and port set. If this step fails it starts to scan all registered nodes. In case it finds the endpoint, the first topology is set in order to be monitored. Then, it sets all configurations necessary for monitoring storm automatically.
 
+`GET` `/v1/overlord/detect/yarn`
+
+Returns the currently registered YARN job history servers.
+
+`POST` `/v1/overlord/detect/yarn`
+
+Attempts to detect a YARN history server instance from the pool of monitored nodes.
+
+`PUT` `/v1/overlord/detect/yarn`
+
+Used to define the endpoint for a known YARN history server.
+
+```json
+{
+  "NodeIP": "<node_IP>",
+  "NodePort": <port>,
+  "Polling": 30
+}
+```
+
+**Note:** Logstash server instance has to be restarted in order to successfully collect yarn history server related metrics. 
+
+`GET` `/v1/overlord/history/yarn`
+
+Return all of the jobs that have ever run on the registered YARN deployment.
+
+`GET` `/v1/overlord/history/yarn/jobs`
+
+Returns a list of YARN jobs.
+
+`GET` `/v1/overlord/history/yarn/jobs/tasks`
+
+Returns all jobs and their associated tasks.
+
+***
+`GET` `/v1/overlord/mongo`
+
+Returns the current registered MongoDB instance information.
+
+```json
+{
+  "MongoDBs": "admin",
+  "MongoHost": "127.0.0.1",
+  "MongoPort": "27017",
+  "Password": true,
+  "User": true
+}
+```
+
+`PUT` `/v1/overlord/mongo`
+
+Registers a MongoDB instance to be monitored.
+
+```json
+{
+  "MongoDBs": "<DB_Name>",
+  "MongoHost": "<IP>",
+  "MongoPort": "<port>",
+  "Password": "<password>",
+  "User": "<user_name"
+}
+```
+
+**NOTE:** The registration process will only take effect after the Logstash server instance has been restarted!
 ***
 
 `GET` `/v1/overlord/nodes`
  
- Returns the current monitored nodes list. It is the same as `/v1/observer/chef`.
+ Returns the current monitored nodes list.
  
 ```json
 {
@@ -154,9 +222,9 @@ Input:
 
 `POST` `/v1/overlord/nodes`
 
-Bootstrap of all non monitored nodes. Installs, configures and starts collectd and logstash-forwarder on them. This feature is not recommended for testing, the usage of separate commands is preffered in order to detect network failures.
+Bootstrap of all non monitored nodes. Installs, configures and starts collectd and logstash-forwarder on them. This feature is not recommended for testing, the usage of separate commands is preferred in order to detect network failures.
 
-**NOTE**: Meant for M24. Define one json to completely populate and set up dmon-controller. It can be then used to save and share internal state by sending the json between controller instances.
+**NOTE**: Define one json to completely populate and set up dmon-controller. It can be then used to save and share internal state by sending the json between controller instances.
 ***
 
 `GET` `/v1/overlord/nodes/roles`
@@ -231,8 +299,8 @@ Generates metrics configuration files for each role assigned to a node and uploa
 
 
 
-**NOTE:** The directory structure is based on the Vanilla and Cloudera distribution of HDFS, Yarn and Spark. Custom installtions are not yet supported.
-As __yarn__ and __HDFS__ have the same metrics system, their tags (i.e. hdfs and yarn) are interchangable in the context of D-Mon.
+**NOTE:** The directory structure is based on the Vanilla and Cloudera distribution of HDFS, Yarn and Spark. Custom installations are not yet supported.
+As __yarn__ and __HDFS__ have the same metrics system, their tags (i.e. hdfs and yarn) are interchangeable in the context of D-Mon.
 
 
 
@@ -251,7 +319,6 @@ Response:
       "key":"<keyName|null>",
       "username":"<uname|null>",
       "password":"<pass|null>",
-      "chefclient":"<True|False>",
       "Roles":"[listofroles]"
 }
 ```
@@ -429,7 +496,29 @@ Returns diagnostic data about the master elasticsearch instance.
 
 Stops the ElasticSearch (es) instance on a given host and removes all configuration data from DMON.
 
+`GET` `/v1/overlord/core/es/cluster/health`
 
+Return the current state of the cluster.
+
+`GET` `/v1/overlord/core/es/cluster/settings`
+
+Return the current ES core service settings. Some of these can be set during runtime while other only during startup.
+
+`GET` `/v1/overlord/core/es/cluster/state`
+
+Returns the  current state of all replicas, indices and shards.
+
+`GET` `/v1/overlord/core/es/cluster/health` 
+
+Returns the health of the current D-Mon cluster.
+
+`GET` `/v1/overlord/core/es/node/master/info`
+
+Returns information about the current master node of the D-Mon cluster.
+
+`GET` `/v1/overlord/core/es/node/master/state`
+
+Return the current state of the D-Mon cluster master node.
 ***
 
 `POST` `/v1/overlord/core/es/<hostFQDN>/start`
@@ -445,8 +534,10 @@ Stops the es instance on the host identified by _hostFQDN_.
 
 Stops all core components on every node.
 
-**NOTE:** Future release.
 
+`GET` `/v1/overlord/core/es/index/{indexName}`
+
+Returns the current status of the desired index identified by _indexName_.
 
 `GET` `/v1/overlord/core/es/<hostFQDN>/status`
 
@@ -537,7 +628,7 @@ Input:
 ```
 
 **NOTE:** LS instances are bound by their FQDN this means that it can't change.
-**Future Work**: Only for local deployment of logstash server core service. Future versions will include distributed deployment.
+**Future Work**: Only for local deployment of logstash server core service. 
  
 `GET` `/v1/overlord/core/ls/<hostFQDN>/status`
 
@@ -879,7 +970,7 @@ Polls dmon-agents from the current monitored cluster.
 }
 ```
 
-If nodes don't respon they are added to the _Failed_ list togheter with the appropiate HTTP error code.
+If nodes don't respond they are added to the _Failed_ list together with the appropriate HTTP error code.
 
 
 `GET` `/v2/overlord/aux/status`
@@ -942,7 +1033,7 @@ Stops _auxComp_ on all nodes using parallel calls to the dmon-agent.
 
 Start _auxComp_ on node _nodeFQDN_ using parallel calls to the dmon-agent.
 
-`POST` `/v2/overlord/aux/{auxComp}/{nodeFQDN{/stop`
+`POST` `/v2/overlord/aux/{auxComp}/{nodeFQDN}/stop`
 
 Stops _auxComp_ on node _nodeFQDN_ using parallel calls to the dmon-agent.
 
@@ -971,7 +1062,6 @@ This returns all of the application versions currently registered with D-Mon.
 ```
 
 **NOTE:** Each application ID can have several versions.
-
 
 
 `GET` `/v1/observer/applications/{appID}`
