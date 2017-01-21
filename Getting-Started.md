@@ -501,7 +501,6 @@ Input:
 
 ```json
 {
-  {
   "DataNode": true,
   "ESClusterName": "string",
   "ESCoreDebug": 1,
@@ -521,7 +520,6 @@ Input:
   "NumOfReplicas": 0,
   "NumOfShards": 1,
   "OS": "unknown"
- },
 }
 
 ```
