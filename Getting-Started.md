@@ -854,7 +854,7 @@ already active. It only works if all nodes have the same authentication.
 Returns monitoring component status of all nodes. Similar to __v2__ of this resource.
 
 ```json
-{
+
 	{
 		"NodeFQDN":"<nodeFQDN>",
 		"NodeIP":"<nodeIP>",
@@ -862,9 +862,8 @@ Returns monitoring component status of all nodes. Similar to __v2__ of this reso
 		"Collectd":"<status>",
 		"LSF":"<status>",
 		"LSInstance": "<ip_logstash>"
-	},
-	............................
-}
+	}
+
 
 ```
 
