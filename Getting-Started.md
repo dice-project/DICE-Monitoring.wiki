@@ -799,7 +799,13 @@ Input:
 }
 ```
 
+`GET` `/v1/overlord/core/kb/visualizations`
 
+Returns the current Kibana core service visualizations registered in DMON.
+
+`POST` `/v1/overlord/core/kb/visualizations`
+
+This will generate default visualizations and registers them inside DMON. Visualisation generations are based on each monitored node roles.
 
 ***
 
