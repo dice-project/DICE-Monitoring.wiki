@@ -521,7 +521,7 @@ Input:
   "NumOfReplicas": 0,
   "NumOfShards": 1,
   "OS": "unknown"
- }
+ },
 }
 
 ```
