@@ -123,7 +123,7 @@ Used to define the endpoint for a known YARN history server.
 ```json
 {
   "NodeIP": "<node_IP>",
-  "NodePort": <port>,
+  "NodePort": "<port>",
   "Polling": 30
 }
 ```
