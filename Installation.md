@@ -55,4 +55,4 @@ The second file is a script that installs DMon and the ELK stack. This script re
 
 # Chef
 
-TODO This feature is still under investigation (not scheduled for M18)
+All Chef related files and configurations can be found at the official DICE Chef cookbook [https://github.com/dice-project/DICE-Chef-Repository/tree/master/cookbooks](repository).
