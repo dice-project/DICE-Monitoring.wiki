@@ -1,3 +1,13 @@
+## v0.2.4 - Minor alpha release
+* updated vagrant scripts	
+* added Chef based bootstrap resources
+* added support for advanced MongoDB query aggregations
+* added support for advanced Cassandra query aggregations 	
+* implemented graceful shutdown of supporting services
+* finalized default Storm visualisations
+* added new timeout definition mechanism (env variable _DMON\_TIMEOUT_)
+* added DMON artifact repository for ADT model saving and retrieval	 
+
 ## v0.2.3 - Minor alpha release
 * added support for Cassandra
 * added support for MongoDB
