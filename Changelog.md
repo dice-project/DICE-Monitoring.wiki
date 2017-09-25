@@ -1,3 +1,10 @@
+## v0.2.5 - Major Beta release
+* updated supporting service startup scripts
+* added async query to dmon controller
+* added support for Bjoern WSGI server
+* added support for Mesos and Standalone deployments for Spark
+
+
 ## v0.2.4 - Minor alpha release
 * updated vagrant scripts	
 * added Chef based bootstrap resources
