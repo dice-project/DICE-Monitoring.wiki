@@ -1,4 +1,4 @@
-##REST API Structure
+## REST API Structure
 **NOTE:** The structure of the REST API may be subject to changes! Please consult the CHANGELOG for relevant information.
 
 There are two main components in this API: 
